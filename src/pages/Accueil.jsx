@@ -30,7 +30,7 @@ export default function Accueil() {
             <span style={{ width: 52, height: 52, borderRadius: 14, background: '#FFF1E0', color: '#EF4136', display: 'inline-flex', alignItems: 'center', justifyContent: 'center' }}><Factory size={26} /></span>
             <span><strong style={{ fontSize: '1.35rem', fontFamily: 'var(--police-affiche)' }}>Fournisseurs</strong><span className="esp-puce esp-puce-vert" style={{ marginLeft: '0.6rem' }}>En service</span></span>
           </span>
-          <p style={{ margin: 0, opacity: 0.8, lineHeight: 1.55 }}>La plateforme de sourcing B2B : fournisseurs, produits, acheteurs, conversations, affaires et commissions.</p>
+          <p style={{ margin: 0, opacity: 0.8, lineHeight: 1.55 }}>La plateforme de sourcing B2B : fournisseurs, produits, acheteurs, conversations, affaires et formules d'abonnement.</p>
           {c ? (
             <div className="adm-stats-ligne">
               <div><strong style={{ color: aTraiter > 0 ? '#EF4136' : undefined }}>{aTraiter}</strong><span>à traiter</span></div>

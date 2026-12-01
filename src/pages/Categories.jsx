@@ -14,6 +14,8 @@ export default function Categories() {
   const [nouvelle, setNouvelle] = useState('');
   const { donnees, erreur, recharger } = useAdminDonnees(recupererCategories);
 
+  // Le rôle se charge juste après l'ouverture de la page : tant qu'il est inconnu (null), on attend au lieu de renvoyer à l'accueil
+  if (superAdmin === null) return <div className="loo-squelette" style={{ height: '200px' }} />;
   if (!superAdmin) return <Navigate to="/" replace />;
 
   async function agir(action) {

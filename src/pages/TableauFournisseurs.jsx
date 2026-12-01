@@ -56,7 +56,7 @@ export default function TableauDeBord() {
           <Ligne texte="Mises en relation enregistrées" valeur={c.mises_en_relation} />
           <Ligne texte="Fournisseurs vérifiés (badge)" valeur={c.fournisseurs.verifies} vers="/fournisseurs" />
           {c.affaires && <Ligne texte="Affaires confirmées" valeur={c.affaires.confirmees} vers="/affaires?filtre=confirmee" />}
-          {c.affaires && <Ligne texte="Commission à facturer (F CFA)" valeur={Number(c.affaires.commission_a_facturer).toLocaleString('fr-FR')} vers="/affaires?filtre=confirmee" alerte={c.affaires.commission_a_facturer > 0} />}
+          <Ligne texte="Formules et demandes à traiter" valeur="Voir" vers="/f/formules" />
           <Ligne texte="Leads collectés" valeur={c.leads} vers="/leads" />
           <Ligne texte="Acheteurs inscrits" valeur={c.acheteurs.total} vers="/acheteurs" />
         </div>

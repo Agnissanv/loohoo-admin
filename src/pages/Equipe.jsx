@@ -16,6 +16,8 @@ export default function Equipe() {
   const [succes, setSucces] = useState('');
   const { donnees, erreur, recharger } = useAdminDonnees(listeAdmins);
 
+  // Le rôle se charge juste après l'ouverture de la page : tant qu'il est inconnu (null), on attend au lieu de renvoyer à l'accueil
+  if (superAdmin === null) return <div className="loo-squelette" style={{ height: '200px' }} />;
   if (!superAdmin) return <Navigate to="/" replace />;
 
   async function agir(action, message) {
@@ -45,7 +47,7 @@ export default function Equipe() {
         <p className="esp-aide" style={{ margin: '0.6rem 0 0' }}>
           La personne doit d'abord avoir un compte sur le site (page de connexion de la plateforme).
           <strong> Modérateur :</strong> valide, rejette, suspend, vérifie les stocks, lit les conversations.
-          <strong> Super-administrateur :</strong> en plus, commissions, équipe et catégories.
+          <strong> Super-administrateur :</strong> en plus, formules, équipe et catégories.
         </p>
       </div>
 

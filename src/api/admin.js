@@ -190,25 +190,15 @@ export async function supprimerNote(id) {
   if (error) throw error;
 }
 
-// ---- Affaires conclues et commissions (migration 0012) ----
+// ---- Affaires conclues (migration 0012). La commission est supprimée depuis la migration 0040. ----
 export async function recupererAffaires() {
-  const { data, error } = await supabase.from('affaire').select('*, commission(*)').order('date_declaration', { ascending: false }).limit(500);
+  const { data, error } = await supabase.from('affaire').select('*').order('date_declaration', { ascending: false }).limit(500);
   if (error) throw error;
   return data;
 }
 
 export async function trancherAffaire(id, statut, montant = null) {
   const { error } = await supabase.rpc('admin_trancher_affaire', { p_id: id, p_statut: statut, p_montant: montant });
-  if (error) throw error;
-}
-
-export async function statutCommission(affaireId, statut, note = null) {
-  const { error } = await supabase.rpc('admin_statut_commission', { p_affaire_id: affaireId, p_statut: statut, p_note: note });
-  if (error) throw error;
-}
-
-export async function definirTaux(pourcent) {
-  const { error } = await supabase.rpc('admin_definir_taux', { p_pourcent: pourcent });
   if (error) throw error;
 }
 
@@ -300,4 +290,36 @@ export async function recupererAvis() {
 export async function modererAvis(id, publier, motif = null) {
   const { error } = await supabase.rpc('admin_moderer_avis', { p_id: id, p_publier: publier, p_motif: motif });
   if (error) throw error;
+}
+
+// ---- Formules d'abonnement (migration 0040) ----
+// Une ligne par fournisseur : formule, demandes reçues ce mois-ci et plafond, demande de changement en attente
+export async function recupererFormulesFournisseurs() {
+  const { data, error } = await supabase.rpc('admin_formules');
+  if (error) throw error;
+  return data || [];
+}
+
+// Les formules et leurs prix (lisibles par tous)
+export async function recupererPrixFormules() {
+  const { data, error } = await supabase.rpc('formules_abonnement');
+  if (error) throw error;
+  return (data?.niveaux || []).filter((n) => n.code);
+}
+
+export async function traiterDemandeFormule(id, accepter) {
+  const { error } = await supabase.rpc('traiter_demande_formule', { p_id: id, p_accepter: accepter });
+  if (error) throw error;
+}
+
+export async function definirFormule(grossisteId, formule) {
+  const { error } = await supabase.rpc('definir_formule_fournisseur', { p_grossiste: grossisteId, p_formule: formule });
+  if (error) throw error;
+}
+
+// ---- Doublons : téléphones partagés entre comptes, produits en double (migration 0040) ----
+export async function recupererDoublons() {
+  const { data, error } = await supabase.rpc('admin_doublons');
+  if (error) throw error;
+  return data || [];
 }

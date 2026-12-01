@@ -14,6 +14,7 @@ const ACTIONS = {
   affaire_statut: "Statut d'une affaire",
   commission_statut: 'Commission',
   taux_commission: 'Taux de commission',
+  formule_demande: 'Demande de formule',
   admin_ajout: "Ajout d'un administrateur",
   admin_role: "Rôle d'un administrateur",
   admin_retrait: "Retrait d'un administrateur",
@@ -27,6 +28,7 @@ function resume(l) {
   if (l.action === 'admin_role') return `Nouveau rôle : ${d.role}`;
   if (l.action === 'admin_retrait') return 'Accès retiré';
   if (l.action === 'categorie_renommee') return `${d.avant} → ${d.apres}`;
+  if (l.action === 'formule_demande') return `${d.formule} (${d.periode}) : ${d.acceptee ? 'activée' : 'refusée'}`;
   if (l.action === 'taux_commission') return `${d.avant} % → ${d.apres} %`;
   if (l.action === 'affaire_statut') return `${d.acheteur || ''} / ${d.fournisseur || ''} : ${d.avant} → ${d.apres} (${Number(d.montant || 0).toLocaleString('fr-FR')} F CFA)`;
   if (l.action === 'document_statut') return `${d.statut}${d.motif ? ` (${d.motif})` : ''}`;

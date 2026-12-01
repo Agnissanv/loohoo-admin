@@ -1,7 +1,7 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import {
-  ClipboardCheck, Factory, Handshake, Home, LayoutDashboard, LogOut, Mail, Menu, MessageSquare, Package, ScrollText, Settings, Star, Store, Tags, Users, X,
+  ClipboardCheck, Copy, CreditCard, Factory, Handshake, Home, LayoutDashboard, LogOut, Mail, Menu, MessageSquare, Package, ScrollText, Settings, Star, Store, Tags, Users, X,
 } from 'lucide-react';
 import { deconnecterAdmin, suivreSession, estAdmin, estSuperAdmin, tableauDeBord, recupererAvis } from '../api/admin.js';
 import { initiales } from '../utils/format.js';
@@ -16,7 +16,9 @@ const LIENS_FOURNISSEURS = [
   { vers: '/f/produits', texte: 'Produits', icone: Package },
   { vers: '/f/acheteurs', texte: 'Acheteurs', icone: Users },
   { vers: '/f/conversations', texte: 'Conversations', icone: MessageSquare },
-  { vers: '/f/affaires', texte: 'Affaires et commissions', icone: Handshake },
+  { vers: '/f/affaires', texte: 'Affaires conclues', icone: Handshake },
+  { vers: '/f/formules', texte: 'Formules', icone: CreditCard },
+  { vers: '/f/doublons', texte: 'Doublons', icone: Copy },
   { vers: '/f/avis', texte: 'Avis des acheteurs', icone: Star, pastilleAvis: true },
   { vers: '/f/leads', texte: 'Leads des acheteurs', icone: Mail },
   { vers: '/f/categories', texte: 'Catégories', icone: Tags, superSeulement: true },
@@ -40,7 +42,7 @@ export default function LayoutAdmin() {
   const { pathname } = useLocation();
   const [session, setSession] = useState(undefined);
   const [autorise, setAutorise] = useState(undefined);
-  const [superAdmin, setSuperAdmin] = useState(false);
+  const [superAdmin, setSuperAdmin] = useState(null); // null = rôle pas encore connu (évite de renvoyer à l'accueil au rechargement d'une page réservée)
   const [compteurs, setCompteurs] = useState(null);
   const [avisAttente, setAvisAttente] = useState(0);
   const [menuOuvert, setMenuOuvert] = useState(false);
@@ -121,7 +123,7 @@ export default function LayoutAdmin() {
         </div>
         {selecteur('esp-espaces esp-espaces-haut')}
         <div className="esp-haut-droite">
-          <span className="esp-puce esp-puce-neutre esp-role" title="Votre rôle">{superAdmin ? 'Super-admin' : 'Modérateur'}</span>
+          <span className="esp-puce esp-puce-neutre esp-role" title="Votre rôle">{superAdmin === null ? '…' : superAdmin ? 'Super-admin' : 'Modérateur'}</span>
           <span className="esp-avatar" title={session.user.email}>{initiales(session.user.email)}</span>
           <button type="button" className="esp-bouton-icone" aria-label="Se déconnecter" title="Se déconnecter" onClick={() => deconnecterAdmin().then(() => navigate('/connexion'))}>
             <LogOut size={20} />
